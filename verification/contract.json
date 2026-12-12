@@ -1,0 +1,8 @@
+{
+  "scope": "合并小块写入并在目标空间足够时一次刷新；短目标不消费缓冲。",
+  "domain": "0..9 字节缓冲与 0..9 字节目标容量的交叉积。",
+  "mutant": [
+    "    if w.len > dst.len { return -1; } let n = w.len; for i in n { dst[i] = w.buf[i]; } w.len = 0; return n;",
+    "    if w.len >= dst.len { return -1; } let n = w.len; for i in n { dst[i] = w.buf[i]; } w.len = 0; return n;"
+  ]
+}
