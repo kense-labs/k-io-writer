@@ -3,8 +3,14 @@
 建议导入名为 `io_writer`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-flush_all(input, options) -> Result
-writer_diagnostic(error) -> Diagnostic
+append_byte(w, b) -> bool
+append_bytes(w, src) -> bool
+flush_all(w, dst) -> i64
+flush_partial(w, dst) -> i64
+buffered(w) -> i64
+available(w) -> i64
+is_empty(w) -> bool
+clear(w)
 ```
 
 | 契约 | 含义 |

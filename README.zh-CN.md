@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-合并小块写入并在目标空间足够时一次刷新；短目标不消费缓冲。
+合并小块写入并在目标空间足够时一次刷新；短目标不消费缓冲。支持 `append_byte`、`append_bytes`、`flush_all`、`flush_partial`、`buffered`、`available`、`is_empty` 与 `clear`。
 
 ## 架构设计
 

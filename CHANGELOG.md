@@ -2,6 +2,12 @@
 
 All notable changes to `k-io-writer` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `append_byte`, `buffered`, `available`, `is_empty`, `clear`, and `flush_partial` to `io_writer`.
+- Extended E2E tests and formal verification model to cover partial flushing, single-byte appends, and buffer state queries.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
