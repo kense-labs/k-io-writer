@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `ca16218e84f4006a7885b329b11edfd634cee852`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `bd6151985e6e659977280c137371102218a0b89d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为合并小块写入并在目标空间足够时一次刷新；短目标不消费缓冲。
-- [独立判据及枚举](model.k) 生成 100 个观察值，期望为真的有 55 个，为假的有 45 个。
+- [独立判据及枚举](model.k) 生成 107 个观察值，期望为真的有 62 个，为假的有 45 个。
 - 输入边界为0..9 字节缓冲与 0..9 字节目标容量的交叉积。
-- 契约文件 SHA-256 为 `19cf5a280e08483c4d4fef530e3b223d262baaf8849eab18aeba3c037173726e`。
+- 契约文件 SHA-256 为 `79c4b5b6da87955bd0d7c1c0acd95d558919f1f9b3cf0539fc68fce8d2c59ed9`。
 
 ## 结果
 
 ```text
-states: 199 generated, 100 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=99 Evaluate=99
+states: 213 generated, 107 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=106 Evaluate=106
 VERDICT: PASS
-states: 201 generated, 101 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=100 Evaluate=100
+states: 215 generated, 108 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=107 Evaluate=107
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if w.len > dst.len { return -1; } let n = w.len; for i in n { dst[i] = w.buf[i]; } w.len = 0; return n;` 改为 `    if w.len >= dst.len { return -1; } let n = w.len; for i in n { dst[i] = w.buf[i]; } w.len = 0; return n;` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `n < 0 || n > dst.len || n > 4096` 改为 `n < 0 || n >= dst.len || n > 4096` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
