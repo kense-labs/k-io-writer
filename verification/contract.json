@@ -2,7 +2,14 @@
   "scope": "合并小块写入并在目标空间足够时一次刷新；短目标不消费缓冲。",
   "domain": "0..9 字节缓冲与 0..9 字节目标容量的交叉积。",
   "mutant": [
-    "    if w.len > dst.len { return -1; } let n = w.len; for i in n { dst[i] = w.buf[i]; } w.len = 0; return n;",
-    "    if w.len >= dst.len { return -1; } let n = w.len; for i in n { dst[i] = w.buf[i]; } w.len = 0; return n;"
-  ]
+    "n < 0 || n > dst.len || n > 4096",
+    "n < 0 || n >= dst.len || n > 4096"
+  ],
+  "verifiedBounds": {
+    "full": 107,
+    "prefix": 106,
+    "previousFull": 100,
+    "previousSource": "ca16218e84f4006a7885b329b11edfd634cee852",
+    "preservedRowsSha256": "084b6c5b886b47372902448c658f982de973dac8d22c76136f858e6113ea09ad"
+  }
 }
